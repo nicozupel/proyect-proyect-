@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Biblioteca de Frodo - Crónicas del Conocimiento Antiguo | Gran Sorteo a las Tierras de París</title>
+    <meta name="description" content="Antiguos pergaminos de sabiduría sobre la Inteligencia Artificial y las artes arcanas de la tecnología. Participa en la Gran Búsqueda hacia las Tierras de París.">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Epic Scroll Modal (Carta al estilo LOTR) -->
+    <div class="epic-scroll-overlay" id="epicScroll">
+        <div class="scroll-container">
+            <div class="scroll-content">
+                <button class="close-scroll" onclick="closeScroll()">✕</button>
+
+                <h1 class="scroll-title">📜 La Carta del Bibliotecario</h1>
+
+                <div class="scroll-text">
+                    <p class="scroll-intro">Estimado Buscador del Conocimiento,</p>
+
+                    <p>Han pasado muchas lunas desde que los Escribas de la Comarca comenzaron a compilar los antiguos saberes de la <strong>Inteligencia Artificial</strong>, esas artes arcanas que moldearán el futuro de nuestros pequeños.</p>
+
+                    <p>En estos tiempos donde la magia de la tecnología se entreteje con la vida cotidiana, nosotros, los Guardianes del Saber, hemos decidido abrir las puertas de nuestra Biblioteca a todos aquellos que deseen equipar a sus jóvenes con el conocimiento necesario para prosperar en la Era Venidera.</p>
+
+                    <h3>🗝️ El Pacto de la Biblioteca</h3>
+
+                    <p>Nuestra misión es doble, noble viajero:</p>
+
+                    <ul class="scroll-list">
+                        <li><strong>Preservar y Compartir el Conocimiento:</strong> Cada tomo digital contiene sabiduría sobre las artes de la Inteligencia Artificial, la Programación, y los secretos de la Tecnología, narrados de forma que hasta los más jóvenes puedan comprenderlos.</li>
+
+                        <li><strong>Recompensar a los Buscadores:</strong> Todo aquel que adquiera un pergamino de nuestra Biblioteca automáticamente entrará en la <em>Gran Búsqueda</em> — un sorteo mágico cuyo premio es un viaje para dos almas a las místicas <strong>Tierras de París</strong>, la Ciudad de las Luces, donde la Torre de Hierro toca los cielos.</li>
+                    </ul>
+
+                    <h3>⚔️ La Gran Búsqueda de los Escribas</h3>
+
+                    <p>Pero escucha bien, porque hay más: <strong>No solo los lectores participan en esta aventura.</strong></p>
+
+                    <p>Cualquier Escriba — sí, <em>tú mismo</em> — puede unirse a nuestro gremio y contribuir con sus propios tomos de sabiduría. Aquí reside la verdadera hermandad:</p>
+
+                    <ul class="scroll-list">
+                        <li>📖 <strong>Los Escribas Publican:</strong> Tú creas y compartes tus propios libros educativos (generados con IA o escritos a mano). Tú estableces el precio. Las ganancias son <em>completamente tuyas</em>. Sin comisiones. Sin tributos a señores oscuros.</li>
+
+                        <li>🎁 <strong>Cada Venta = Una Entrada:</strong> Por cada libro que vendas, recibirás una entrada adicional al sorteo de París. Mientras más enseñes, más chances de gloria tendrás.</li>
+
+                        <li>💰 <strong>Libertad Total:</strong> No hay intermediarios. El dinero va directo a ti. Tu sabiduría, tu recompensa.</li>
+                    </ul>
+
+                    <h3>🌟 ¿Por Qué Hemos Elegido Este Camino?</h3>
+
+                    <p>En un mundo lleno de comerciantes que cobran tributos exorbitantes, nosotros creemos en la <strong>comunidad</strong>. Creemos que el conocimiento debe fluir libremente, y que aquellos que lo comparten deben ser recompensados justamente.</p>
+
+                    <p>París nos espera al final del camino — un destino que solo uno podrá alcanzar, pero que todos podremos soñar mientras tejemos esta red de sabiduría juntos.</p>
+
+                    <h3>📯 El Llamado</h3>
+
+                    <p>Así que te pregunto, valiente viajero:</p>
+
+                    <p class="scroll-question">¿Serás un <strong>Lector</strong> que equipa a los suyos con conocimiento ancestral?<br>
+                    ¿O serás un <strong>Escriba</strong> que comparte su propia sabiduría con el mundo?</p>
+
+                    <p>Quizás ambos.</p>
+
+                    <p class="scroll-signature">Que la suerte de los Valar te acompañe,</p>
+                    <p class="scroll-signature"><strong>— Frodo, Guardián de la Biblioteca</strong></p>
+                    <p class="scroll-date"><em>Bajo los cielos de la Comarca, en este día de la Era Digital</em></p>
+                </div>
+
+                <button class="btn-scroll-accept" onclick="closeScroll()">Acepto la Búsqueda 🗡️</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="fantasy-header">
+        <div class="container">
+            <div class="logo">
+                <h1>🧙‍♂️ La Biblioteca de Frodo</h1>
+                <p class="tagline">Crónicas del Conocimiento Antiguo para los Jóvenes de la Era Venidera</p>
+            </div>
+            <nav>
+                <a href="#tomos">Tomos</a>
+                <a href="#busqueda" class="cta-nav">🗼 La Gran Búsqueda</a>
+                <a href="participants.html">Compañeros de Viaje</a>
+                <a href="escribas.html" class="scribe-link">📝 Conviértete en Escriba</a>
+                <a href="#" onclick="openScroll(); return false;" class="carta-link">📜 La Carta</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section - The Great Quest -->
+    <section class="hero-raffle">
+        <div class="container">
+            <div class="raffle-banner">
+                <span class="badge">🔥 LA GRAN BÚSQUEDA ESTÁ ACTIVA</span>
+                <h2>¡Gana un Viaje a las Tierras de París! ✨🗼</h2>
+                <p class="hero-text">Por cada pergamino que adquieras o vendas, tu nombre será inscrito en el Libro de los Viajeros. El destino elegirá al afortunado que cruzará los mares hacia la Ciudad de las Luces.</p>
+                <div class="raffle-stats">
+                    <div class="stat">
+                        <span class="stat-number" id="participants-count">0</span>
+                        <span class="stat-label">Compañeros Inscritos</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">1</span>
+                        <span class="stat-label">Destino Épico</span>
+                    </div>
+                </div>
+                <div class="dual-cta">
+                    <a href="#tomos" class="btn-primary">Explorar Tomos 📚</a>
+                    <a href="escribas.html" class="btn-secondary">Ser Escriba 🖋️</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section" id="tomos">
+        <div class="container">
+            <h2>Los Tomos de la Biblioteca</h2>
+            <p class="section-subtitle">Pergaminos de sabiduría creados por nuestros Escribas</p>
+            <div class="filters">
+                <button class="filter-btn active" data-category="all">Todos los Saberes</button>
+                <button class="filter-btn" data-category="tecnologia">Artes Tecnológicas</button>
+                <button class="filter-btn" data-category="fantasia">Cuentos de Fantasía</button>
+                <button class="filter-btn" data-category="ciencia">Ciencias Arcanas</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Books Grid -->
+    <section class="books-section">
+        <div class="container">
+            <div class="books-grid" id="booksGrid">
+
+                <!-- ========== TOMO 1 ========== -->
+                <div class="book-card" data-category="tecnologia">
+                    <div class="book-cover">
+                        <img src="images/book1.jpg" alt="El Reino de la Inteligencia Artificial" onerror="this.src='https://via.placeholder.com/300x400/4A5568/FFFFFF?text=IA+para+Niños'">
+                        <span class="badge-ai">Forjado con IA</span>
+                    </div>
+                    <div class="book-info">
+                        <h3>El Reino de la Inteligencia Artificial</h3>
+                        <p class="author">Escriba: Consejo de Sabios IA</p>
+                        <p class="age-range">👶 Para jóvenes de 8 a 12 veranos</p>
+                        <p class="description">Una aventura épica donde los pequeños aprenderán los secretos de la Inteligencia Artificial, los autómatas pensantes y el futuro que nos aguarda. ¡Perfecto para mentes curiosas!</p>
+                        <div class="book-footer">
+                            <span class="price">2,500 monedas</span>
+                            <button class="btn-buy" onclick="buyBook('El Reino de la Inteligencia Artificial', 2500)">
+                                Adquirir & Unirse 🎁
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========== TOMO 2 ========== -->
+                <div class="book-card" data-category="tecnologia">
+                    <div class="book-cover">
+                        <img src="images/book2.jpg" alt="Codificando el Futuro" onerror="this.src='https://via.placeholder.com/300x400/2D3748/FFFFFF?text=Código+Ancestral'">
+                        <span class="badge-ai">Forjado con IA</span>
+                    </div>
+                    <div class="book-info">
+                        <h3>Los Códigos Ancestrales del Futuro</h3>
+                        <p class="author">Escriba: Maestros del Código</p>
+                        <p class="age-range">👶 Para jóvenes de 10 a 14 veranos</p>
+                        <p class="description">Introducción a las runas de programación y el pensamiento computacional. Los niños aprenderán a tejer sus propias historias usando el lenguaje de las máquinas.</p>
+                        <div class="book-footer">
+                            <span class="price">2,500 monedas</span>
+                            <button class="btn-buy" onclick="buyBook('Los Códigos Ancestrales del Futuro', 2500)">
+                                Adquirir & Unirse 🎁
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========== TOMO 3 ========== -->
+                <div class="book-card" data-category="fantasia">
+                    <div class="book-cover">
+                        <img src="images/book3.jpg" alt="El Anillo del Conocimiento" onerror="this.src='https://via.placeholder.com/300x400/742A2A/FFFFFF?text=Anillo+Saber'">
+                        <span class="badge-ai">Forjado con IA</span>
+                    </div>
+                    <div class="book-info">
+                        <h3>El Anillo del Conocimiento</h3>
+                        <p class="author">Escriba: Cronistas de la Comarca</p>
+                        <p class="age-range">👶 Para jóvenes de 7 a 11 veranos</p>
+                        <p class="description">Inspirado en las grandes aventuras, esta crónica mezcla fantasía épica con lecciones sobre tecnología y pensamiento crítico. Una búsqueda educativa inolvidable.</p>
+                        <div class="book-footer">
+                            <span class="price">2,800 monedas</span>
+                            <button class="btn-buy" onclick="buyBook('El Anillo del Conocimiento', 2800)">
+                                Adquirir & Unirse 🎁
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========== TOMO 4 ========== -->
+                <div class="book-card" data-category="ciencia">
+                    <div class="book-cover">
+                        <img src="images/book4.jpg" alt="Autómatas y Humanos" onerror="this.src='https://via.placeholder.com/300x400/1A365D/FFFFFF?text=Autómatas'">
+                        <span class="badge-ai">Forjado con IA</span>
+                    </div>
+                    <div class="book-info">
+                        <h3>Autómatas y Humanos: Aliados del Mañana</h3>
+                        <p class="author">Escriba: Maestros de Hierro y Alma</p>
+                        <p class="age-range">👶 Para jóvenes de 6 a 10 veranos</p>
+                        <p class="description">Explora cómo los autómatas pensantes (robots) y la Inteligencia Artificial están transformando nuestro mundo. Incluye experimentos prácticos para hacer en el hogar.</p>
+                        <div class="book-footer">
+                            <span class="price">2,500 monedas</span>
+                            <button class="btn-buy" onclick="buyBook('Autómatas y Humanos', 2500)">
+                                Adquirir & Unirse 🎁
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========== AGREGAR MÁS TOMOS AQUÍ ========== -->
+
+            </div>
+        </div>
+    </section>
+
+    <!-- The Great Quest Details -->
+    <section class="raffle-details" id="busqueda">
+        <div class="container">
+            <h2>🗼 La Gran Búsqueda a las Tierras de París</h2>
+            <p class="quest-intro">La recompensa que aguarda al elegido por el destino</p>
+            <div class="raffle-grid">
+                <div class="raffle-card">
+                    <h3>🗼 El Premio del Destino</h3>
+                    <p>Viaje para dos almas a París, la Ciudad de las Luces</p>
+                    <ul>
+                        <li>✈️ Pasajes aéreos de ida y vuelta sobre los mares</li>
+                        <li>🏨 Siete noches de descanso en posada acogedora</li>
+                        <li>🎫 Acceso a los principales lugares de maravilla</li>
+                    </ul>
+                </div>
+                <div class="raffle-card">
+                    <h3>📅 El Día del Sorteo</h3>
+                    <p class="highlight-date">31 de Marzo, Año 2025</p>
+                    <p>El sorteo se realizará en vivo a través del Espejo de Instagram, donde todos podrán presenciar el momento en que el destino elige al afortunado.</p>
+                </div>
+                <div class="raffle-card">
+                    <h3>✅ Cómo Participar en la Búsqueda</h3>
+                    <ol>
+                        <li><strong>Como Lector:</strong> Adquiere cualquier tomo de la Biblioteca y tu nombre será inscrito automáticamente.</li>
+                        <li><strong>Como Escriba:</strong> Publica tus propios libros. Por cada venta, recibes una entrada adicional al sorteo.</li>
+                        <li>Más tomos leídos o vendidos = más entradas</li>
+                        <li>Verifica tu inscripción <a href="participants.html">aquí</a></li>
+                    </ol>
+                </div>
+            </div>
+            <div class="transparency-note">
+                <p><strong>💎 Juramento de Transparencia:</strong> Todos los nombres inscritos son visibles en tiempo real en nuestra <a href="participants.html">lista de Compañeros de Viaje</a>. El sorteo será transmitido en vivo para que todos sean testigos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Scribes -->
+    <section class="scribe-cta-section">
+        <div class="container">
+            <div class="scribe-banner">
+                <h2>🖋️ ¿Tienes Sabiduría para Compartir?</h2>
+                <p>Únete al Gremio de Escribas y publica tus propios tomos educativos</p>
+                <ul class="scribe-benefits">
+                    <li>📖 Publica libros generados con IA o escritos por ti</li>
+                    <li>💰 Sin comisiones - Todo el dinero es tuyo</li>
+                    <li>🎁 Cada venta = 1 entrada al sorteo de París</li>
+                    <li>🌟 Comparte conocimiento y gana mientras enseñas</li>
+                </ul>
+                <a href="escribas.html" class="btn-scribe-large">Convertirme en Escriba 🖋️</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>La Biblioteca de Frodo</h4>
+                    <p>Preservando la sabiduría del mañana para los niños de hoy</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Siguenos en los Espejos Mágicos</h4>
+                    <div class="social-links">
+                        <a href="#" target="_blank">📱 Instagram</a>
+                        <a href="#" target="_blank">📘 Facebook</a>
+                        <a href="#" target="_blank">🐦 Twitter</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Pergaminos Legales</h4>
+                    <a href="#">Términos y Condiciones</a>
+                    <a href="#">Reglas de la Gran Búsqueda</a>
+                    <a href="#">Pacto de Privacidad</a>
+                </div>
+            </div>
+            <p class="copyright">© 2025 La Biblioteca de Frodo. Todos los derechos del reino reservados.</p>
+            <p class="disclaimer">Los tomos son creados con asistencia de Inteligencia Artificial y revisados por sabios para garantizar su valor educativo.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Show epic scroll on first visit
+        function openScroll() {
+            document.getElementById('epicScroll').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeScroll() {
+            document.getElementById('epicScroll').style.display = 'none';
+            document.body.style.overflow = 'auto';
+            localStorage.setItem('scrollSeen', 'true');
+        }
+
+        // Show scroll only if not seen before
+        window.addEventListener('load', function() {
+            if (!localStorage.getItem('scrollSeen')) {
+                setTimeout(openScroll, 1000);
+            }
+        });
+    </script>
+</body>
+</html>

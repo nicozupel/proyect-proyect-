@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Participantes del Sorteo - Frodo eBooks</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .participants-section {
+            padding: 60px 20px;
+            min-height: 100vh;
+        }
+
+        .participants-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .participants-header h1 {
+            font-size: 2.5rem;
+            color: var(--primary-deep);
+            margin-bottom: 15px;
+        }
+
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            text-align: center;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+            border: 2px solid var(--primary-gold);
+            border-radius: 30px;
+            font-family: 'Georgia', serif;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, var(--secondary-green), var(--primary-deep));
+            color: white;
+            padding: 20px 40px;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid var(--primary-gold);
+        }
+
+        .stat-box .number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-gold);
+        }
+
+        .stat-box .label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .participants-table {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px var(--shadow);
+            border: 2px solid var(--primary-gold);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: linear-gradient(135deg, var(--secondary-green), var(--primary-deep));
+            color: white;
+        }
+
+        thead th {
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+            color: var(--primary-gold);
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #eee;
+            transition: background 0.3s;
+        }
+
+        tbody tr:hover {
+            background: #f9f9f9;
+        }
+
+        tbody td {
+            padding: 15px;
+        }
+
+        .ticket-badge {
+            background: var(--accent-red);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--secondary-green);
+            font-size: 1.2rem;
+        }
+
+        .transparency-badge {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 8px;
+            border: 1px solid var(--primary-gold);
+        }
+
+        @media (max-width: 768px) {
+            table {
+                font-size: 0.85rem;
+            }
+
+            thead th,
+            tbody td {
+                padding: 10px 5px;
+            }
+
+            .stats-bar {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="fantasy-header">
+        <div class="container">
+            <div class="logo">
+                <h1>🧙‍♂️ Frodo eBooks</h1>
+                <p class="tagline">Aventuras Educativas para Pequeños Exploradores</p>
+            </div>
+            <nav>
+                <a href="index.html">← Volver al Inicio</a>
+                <a href="#sorteo">Sorteo</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Participants Section -->
+    <section class="participants-section">
+        <div class="container">
+            <div class="participants-header">
+                <h1>🎁 Participantes del Sorteo a París</h1>
+                <p>Transparencia total: Todos los participantes son públicos y verificables</p>
+            </div>
+
+            <!-- Search Box -->
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="🔍 Buscar por nombre, email o usuario..."
+                    onkeyup="filterParticipants()"
+                >
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="stats-bar">
+                <div class="stat-box">
+                    <div class="number" id="totalParticipants">0</div>
+                    <div class="label">Participantes</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number" id="totalTickets">0</div>
+                    <div class="label">Tickets Totales</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number" id="daysRemaining">-</div>
+                    <div class="label">Días Restantes</div>
+                </div>
+            </div>
+
+            <!-- Participants Table -->
+            <div class="participants-table">
+                <table id="participantsTable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Nombre</th>
+                            <th>Usuario</th>
+                            <th>Libro Comprado</th>
+                            <th>Fecha</th>
+                            <th>Tickets</th>
+                        </tr>
+                    </thead>
+                    <tbody id="participantsBody">
+                        <tr>
+                            <td colspan="6" class="no-results">Cargando participantes...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="transparency-badge">
+                <p><strong>💎 Compromiso de Transparencia:</strong> Esta lista se actualiza en tiempo real. Todos los participantes son reales y verificables. El sorteo será transmitido en vivo el <strong>31 de Marzo 2025</strong> por nuestras redes sociales.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Frodo eBooks</h4>
+                    <p>Educación del futuro para los niños de hoy</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Síguenos</h4>
+                    <div class="social-links">
+                        <a href="#" target="_blank">📱 Instagram</a>
+                        <a href="#" target="_blank">📘 Facebook</a>
+                        <a href="#" target="_blank">🐦 Twitter</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <a href="#">Términos y Condiciones</a>
+                    <a href="#">Reglas del Sorteo</a>
+                </div>
+            </div>
+            <p class="copyright">© 2025 Frodo eBooks. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="participants.js"></script>
+</body>
+</html>

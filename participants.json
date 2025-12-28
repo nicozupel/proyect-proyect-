@@ -1,0 +1,26 @@
+{
+  "participants": [
+    {
+      "id": 1,
+      "name": "María González",
+      "email": "maria@example.com",
+      "username": "maria.gonzalez",
+      "book": "El Reino de la Inteligencia Artificial",
+      "payment_method": "Mercado Pago",
+      "date": "2025-01-15",
+      "tickets": 1
+    },
+    {
+      "id": 2,
+      "name": "Juan Pérez",
+      "email": "juan@example.com",
+      "username": "juanperez",
+      "book": "Codificando el Futuro",
+      "payment_method": "Transferencia",
+      "date": "2025-01-16",
+      "tickets": 1
+    }
+  ],
+  "raffle_date": "2025-03-31",
+  "total_tickets": 2
+}

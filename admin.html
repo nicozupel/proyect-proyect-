@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Agregar Participante - Frodo eBooks</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .admin-section {
+            padding: 60px 20px;
+            min-height: 100vh;
+            background: var(--bg-parchment);
+        }
+
+        .admin-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px var(--shadow);
+            border: 2px solid var(--primary-gold);
+        }
+
+        .admin-container h1 {
+            color: var(--primary-deep);
+            margin-bottom: 10px;
+        }
+
+        .admin-subtitle {
+            color: var(--secondary-green);
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--primary-deep);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--primary-gold);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Georgia', serif;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+        }
+
+        .form-group small {
+            display: block;
+            margin-top: 5px;
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: var(--secondary-green);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .btn-submit:hover {
+            background: var(--accent-red);
+            transform: translateY(-2px);
+        }
+
+        .output-section {
+            margin-top: 40px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-gold);
+        }
+
+        .output-section h3 {
+            color: var(--primary-deep);
+            margin-bottom: 15px;
+        }
+
+        .json-output {
+            background: var(--primary-deep);
+            color: var(--primary-gold);
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .warning-box {
+            background: #FFF3CD;
+            border: 2px solid #FFC107;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .warning-box strong {
+            color: #856404;
+        }
+
+        .btn-copy {
+            margin-top: 10px;
+            padding: 8px 16px;
+            background: var(--primary-gold);
+            color: var(--primary-deep);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-copy:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="fantasy-header">
+        <div class="container">
+            <div class="logo">
+                <h1>🧙‍♂️ Frodo eBooks - Admin</h1>
+                <p class="tagline">Panel de Administración</p>
+            </div>
+            <nav>
+                <a href="index.html">← Volver al Inicio</a>
+                <a href="participants.html">Ver Participantes</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Admin Section -->
+    <section class="admin-section">
+        <div class="admin-container">
+            <h1>➕ Agregar Nuevo Participante</h1>
+            <p class="admin-subtitle">Completa el formulario para agregar manualmente un participante al sorteo</p>
+
+            <div class="warning-box">
+                <strong>⚠️ IMPORTANTE:</strong> Este formulario genera el código JSON que debes copiar y pegar en el archivo <code>participants.json</code>. No actualiza automáticamente la base de datos.
+            </div>
+
+            <form id="participantForm" onsubmit="generateParticipant(event)">
+                <div class="form-group">
+                    <label for="name">Nombre Completo *</label>
+                    <input type="text" id="name" required placeholder="Ej: María González">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" required placeholder="Ej: maria@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="username">Usuario / Alias</label>
+                    <input type="text" id="username" placeholder="Ej: maria.gonzalez o usuario de MP">
+                    <small>Usuario de Mercado Pago, Instagram, o alias bancario</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="book">Libro Comprado *</label>
+                    <select id="book" required>
+                        <option value="">-- Seleccionar Libro --</option>
+                        <option value="El Reino de la Inteligencia Artificial">El Reino de la Inteligencia Artificial</option>
+                        <option value="Codificando el Futuro">Codificando el Futuro</option>
+                        <option value="El Anillo del Conocimiento">El Anillo del Conocimiento</option>
+                        <option value="Robots y Humanos: Amigos del Futuro">Robots y Humanos: Amigos del Futuro</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="payment_method">Método de Pago *</label>
+                    <select id="payment_method" required>
+                        <option value="">-- Seleccionar --</option>
+                        <option value="Mercado Pago">Mercado Pago</option>
+                        <option value="Transferencia">Transferencia Bancaria</option>
+                        <option value="Efectivo">Efectivo</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Fecha de Compra *</label>
+                    <input type="date" id="date" required>
+                    <small>Usa la fecha actual o la fecha en que se confirmó el pago</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="tickets">Número de Tickets</label>
+                    <input type="number" id="tickets" value="1" min="1" max="100">
+                    <small>Normalmente 1 ticket por libro. Aumenta si compró múltiples libros.</small>
+                </div>
+
+                <button type="submit" class="btn-submit">Generar Código JSON</button>
+            </form>
+
+            <!-- Output Section -->
+            <div class="output-section" id="outputSection" style="display: none;">
+                <h3>📋 Código Generado</h3>
+                <p>Copia el siguiente código y agrégalo al array "participants" en el archivo <code>participants.json</code>:</p>
+                <div class="json-output" id="jsonOutput"></div>
+                <button class="btn-copy" onclick="copyToClipboard()">📋 Copiar al Portapapeles</button>
+
+                <div style="margin-top: 20px; padding: 15px; background: #E8F5E9; border-radius: 8px;">
+                    <strong>✅ Próximos Pasos:</strong>
+                    <ol style="margin-top: 10px; margin-left: 20px;">
+                        <li>Copia el código JSON de arriba</li>
+                        <li>Abre el archivo <code>participants.json</code></li>
+                        <li>Pega este código dentro del array "participants"</li>
+                        <li>Asegúrate de agregar una coma después del participante anterior</li>
+                        <li>Actualiza el valor de "total_tickets" sumando los tickets nuevos</li>
+                        <li>Guarda el archivo y recarga la página de participantes</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Set today's date as default
+        document.getElementById('date').valueAsDate = new Date();
+
+        // Generate participant JSON
+        function generateParticipant(event) {
+            event.preventDefault();
+
+            const participant = {
+                id: Date.now(), // Use timestamp as unique ID
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                username: document.getElementById('username').value || '-',
+                book: document.getElementById('book').value,
+                payment_method: document.getElementById('payment_method').value,
+                date: document.getElementById('date').value,
+                tickets: parseInt(document.getElementById('tickets').value)
+            };
+
+            const jsonOutput = JSON.stringify(participant, null, 2);
+            document.getElementById('jsonOutput').textContent = jsonOutput;
+            document.getElementById('outputSection').style.display = 'block';
+
+            // Scroll to output
+            document.getElementById('outputSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Copy to clipboard
+        function copyToClipboard() {
+            const text = document.getElementById('jsonOutput').textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                alert('✅ Código copiado al portapapeles!');
+            }).catch(err => {
+                alert('❌ Error al copiar. Por favor, copia manualmente.');
+            });
+        }
+    </script>
+</body>
+</html>
